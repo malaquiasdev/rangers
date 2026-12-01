@@ -1,6 +1,6 @@
 # The `rangers install` command
 
-`rangers install` installs each piece listed in [`deps.toml`](../../deps.toml) that is missing and links the agents, the rules, the skills of this repository (`rangers`, `claude-sessions` and `pr-description`) and the `bin/` helpers into Claude Code. With `--check` it shows the state of each piece and changes nothing. The source is in [`cmd/rangers/`](../../cmd/rangers/) and [`internal/install/`](../../internal/install/).
+`rangers install` installs each piece listed in [`deps.toml`](../../deps.toml) that is missing and links the agents, the rules, the skills of this repository (`rangers`, `claude-sessions`, `pr-description` and `executive-report`) and the `bin/` helpers into Claude Code. With `--check` it shows the state of each piece and changes nothing. The source is in [`cmd/rangers/`](../../cmd/rangers/) and [`internal/install/`](../../internal/install/).
 
 ## Usage
 

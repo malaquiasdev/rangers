@@ -39,7 +39,7 @@ ln -s "$PWD/skills/rangers" ~/.claude/skills/rangers
 
 If `~/.claude/skills/rangers` already exists, `ln` puts the link inside it instead. Check it with `ls -l ~/.claude/skills/rangers` first.
 
-The other folders in [`skills/`](../../skills/), `claude-sessions` and `pr-description`, are linked the same way, one `ln -s` per folder.
+The other folders in [`skills/`](../../skills/), `claude-sessions`, `pr-description` and `executive-report`, are linked the same way, one `ln -s` per folder. `executive-report` turns an audit into a one-page summary in Brazilian Portuguese for the CTO. Its folder carries the page template, so link the whole folder.
 
 Open a new session. Typing `/rangers` shows the skill. How to use it is in [how to start an activity](start-activity.md).
 
