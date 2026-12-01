@@ -33,6 +33,8 @@ Fields by kind:
 
 `requires` says what must exist on the machine for the piece to work.
 
+A skill whose repository has no license file gets a `license` that says so, instead of a guess. `tech-debt-audit` is one of them. Its `SKILL.md` asks to be run by name (`/tech-debt-audit`) and never starts on its own, and it writes `TECH_DEBT_AUDIT.md` in the root of the repository it audits.
+
 ## What `rangers install` covers
 
 `deps.toml` and the command do not cover the same pieces:

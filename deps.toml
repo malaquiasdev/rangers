@@ -121,3 +121,12 @@ path = "plugins/obsidian/skills/obsidian-bases"
 commit = "b110b2f8e9eb1f287892f937050dfd40af862cbb"
 license = "MIT"
 function = "Creates Obsidian Bases: database-like views of notes"
+
+[[dependency]]
+name = "tech-debt-audit"
+kind = "skill"
+repository = "ksimback/tech-debt-skill"
+path = "."
+commit = "5a15c1ca4a929b2759461c218478de391a8bda0f"
+license = "not declared in the repository"
+function = "Audits a whole codebase and writes a report with severity and effort for each finding"
