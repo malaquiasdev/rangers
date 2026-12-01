@@ -1,0 +1,96 @@
+<title>Saúde do {{SYSTEM}}</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#f7f8f6;--fg:#1d2320;--muted:#5d6762;--line:#dde2dd;--card:#ffffff;
+  --ok:#2f7d4f;--warn:#a6670d;--bad:#b3342b;--accent:#22577a;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#141816;--fg:#e7ebe8;--muted:#9aa6a0;--line:#2b322e;--card:#1b201d;--ok:#5cc38a;--warn:#e0a54a;--bad:#f08a80;--accent:#7fb6dc;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141816;--fg:#e7ebe8;--muted:#9aa6a0;--line:#2b322e;--card:#1b201d;--ok:#5cc38a;--warn:#e0a54a;--bad:#f08a80;--accent:#7fb6dc;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--sans);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+main{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1{font-size:1.75rem;font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:1.1rem;font-weight:600;margin:0 0 10px;text-wrap:balance}
+p{margin:0}
+.eyebrow{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.verdict{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+.score{font-family:var(--mono);font-size:2.6rem;line-height:1;font-variant-numeric:tabular-nums}
+.score.ok{color:var(--ok)}
+.score.warn{color:var(--warn)}
+.score.bad{color:var(--bad)}
+.score small{font-size:1rem;color:var(--muted)}
+.verdict p{min-width:0}
+.risk{border-top:1px solid var(--line);padding-block:16px;display:grid;gap:6px}
+.risk:last-of-type{border-bottom:1px solid var(--line)}
+.risk-head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.pill{font-size:.75rem;font-weight:600;letter-spacing:.04em;padding:2px 8px;border-radius:999px;border:1px solid var(--warn);color:var(--warn)}
+.pill.critico{border-color:var(--bad);color:var(--bad)}
+.pill.alto{border-color:var(--bad);color:var(--bad)}
+.pill.medio{border-color:var(--warn);color:var(--warn)}
+.pill.baixo{border-color:var(--muted);color:var(--muted)}
+.risk dl{display:grid;grid-template-columns:7.5rem 1fr;gap:4px 12px;margin:0}
+.risk dt{color:var(--muted);font-size:.9rem}
+.risk dd{margin:0;min-width:0}
+.more{margin-top:12px;font-size:.9rem;color:var(--muted)}
+ul{margin:0;padding-left:1.2rem;display:grid;gap:6px}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.check{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
+.check b{display:block;font-family:var(--mono);font-size:1.2rem;color:var(--ok);font-variant-numeric:tabular-nums}
+.check span{font-size:.85rem;color:var(--muted)}
+.ask{background:var(--card);border:1px solid var(--accent);border-radius:10px;padding:16px 20px}
+.foot{font-size:.85rem;color:var(--muted)}
+@media (max-width:480px){.verdict{grid-template-columns:1fr}.risk dl{grid-template-columns:1fr}}
+</style>
+<main>
+  <header>
+    <div class="eyebrow">Avaliação técnica · {{SYSTEM}} · {{DD/MM/YYYY}}</div>
+    <h1>{{VERDICT_HEADLINE}}</h1>
+  </header>
+
+  <section class="verdict" aria-label="Veredito">
+    <div class="score {{ok|warn|bad}}">{{SCORE}}<small>/10</small></div>
+    <p>{{VERDICT_TEXT}}</p>
+  </section>
+
+  <section>
+    <h2>Por que dá para confiar nessa nota</h2>
+    <div class="checks">
+      <div class="check"><b>{{NUMBER}}</b><span>{{WHAT_THE_NUMBER_MEASURES}}</span></div>
+      <div class="check"><b>{{NUMBER}}</b><span>{{WHAT_THE_NUMBER_MEASURES}}</span></div>
+      <div class="check"><b>{{NUMBER}}</b><span>{{WHAT_THE_NUMBER_MEASURES}}</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Pontos de melhoria</h2>
+
+    <div class="risk">
+      <div class="risk-head"><span class="pill {{critico|alto|medio|baixo}}">{{CRÍTICO|ALTO|MÉDIO|BAIXO}}</span><b>{{POINT_TITLE}}</b></div>
+      <dl>
+        <dt>O que acontece</dt><dd>{{WHAT_HAPPENS}}</dd>
+        <dt>Impacto</dt><dd>{{IMPACT}}</dd>
+        <dt>Solução</dt><dd>{{SOLUTION}}</dd>
+        <dt>Esforço</dt><dd>{{~horas|~1 a 3 dias|~1 semana ou mais}}</dd>
+      </dl>
+    </div>
+
+    <p class="more">{{N}} itens menores ficaram no relatório técnico, com o time de engenharia.</p>
+  </section>
+
+  <section>
+    <h2>O que já está forte</h2>
+    <ul>
+      <li>{{STRENGTH_WITH_ITS_NUMBER}}</li>
+    </ul>
+  </section>
+
+  <section class="ask">
+    <h2>Recomendação</h2>
+    <p>{{RECOMMENDATION_WITH_QUICK_WINS_AND_TOTAL_TIME}}</p>
+  </section>
+
+  <p class="foot">Base: {{WHAT_WAS_AUDITED_AND_WITH_WHICH_TOOLS}} em {{DD/MM/YYYY}}. O relatório técnico completo, com as provas linha a linha, fica com o time de engenharia.</p>
+</main>
