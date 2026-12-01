@@ -49,3 +49,42 @@ func TestExecutiveReportSkill(t *testing.T) {
 		}
 	})
 }
+
+func TestExecutiveReportTemplate(t *testing.T) {
+	tmpl := readReport(t, "template.html")
+
+	t.Run("given the template, when reading its sections, then every section of the approved model is there in Portuguese", func(t *testing.T) {
+		for _, want := range []string{
+			"Por que dá para confiar nessa nota", "Pontos de melhoria",
+			"O que acontece", "Impacto", "Solução", "Esforço",
+			"O que já está forte", "Recomendação", "Base:",
+		} {
+			if !strings.Contains(tmpl, want) {
+				t.Errorf("missing %q", want)
+			}
+		}
+	})
+
+	t.Run("given the template, when reading its styles, then it keeps the light and dark tokens, the side gutter and the phone breakpoint", func(t *testing.T) {
+		for _, want := range []string{
+			`@media (prefers-color-scheme: dark){:root:not([data-theme="light"])`,
+			`:root[data-theme="dark"]`,
+			"padding-left:max(16px,env(safe-area-inset-left,0px))",
+			"padding-right:max(16px,env(safe-area-inset-right,0px))",
+			"@media (max-width:480px)",
+			`<meta name="claude:viewport-fit-sides" content="cover">`,
+		} {
+			if !strings.Contains(tmpl, want) {
+				t.Errorf("missing %q", want)
+			}
+		}
+	})
+
+	t.Run("given the template, when reading it as a page body, then it has no document skeleton and no comments", func(t *testing.T) {
+		for _, banned := range []string{"<!doctype", "<!DOCTYPE", "<html", "<body", "<!--", "/*"} {
+			if strings.Contains(tmpl, banned) {
+				t.Errorf("found %q", banned)
+			}
+		}
+	})
+}

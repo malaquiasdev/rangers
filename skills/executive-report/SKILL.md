@@ -72,7 +72,7 @@ Write the score with a comma and one decimal, as in `8,5`.
 ## 7. Build and publish
 
 1. Load the `artifact-design` skill before writing the page.
-2. Copy `template.html` from this folder to a working file, keep its tokens, side gutter and 480px breakpoint, and fill it. Repeat the check tile and the risk block as many times as needed.
+2. Copy `template.html` from this folder to a working file, keep its tokens, side gutter and 480px breakpoint, and fill it. Every `{{...}}` is a value to fill in; repeat the check tile, the risk block and the strength line as many times as needed.
 3. Set the score color class from the band: `ok` for 7 and above, `warn` for 5 to 6.9, `bad` below 5. Set the tag class of each point: `critico`, `alto`, `medio`, `baixo`.
 4. The title is the name of the system with a short label, two to four words, such as `Saúde do <system>`. No subtitle after a dash or colon. The one-sentence explanation goes in the `description`.
 5. Publish with the Artifact tool and send the human the link. Never send only a path.
@@ -85,4 +85,5 @@ The footer states the base (what was audited and with which tools), the date as 
 - Coverage below 90% is a point, not a strength.
 - Every strength has its number next to it.
 - At most five points, each with the four lines.
+- No `{{` is left in the page.
 - No file name, function name or jargon, and no company name that the human did not give you for this page.
